@@ -11,12 +11,23 @@ computer (nothing is uploaded anywhere).
 
 ## Getting started (first time only)
 
-You'll need a Mac and about 10-15 minutes. Most of that time is just
-waiting for things to download and install.
+You'll need a Mac or Linux machine and about 10-15 minutes. Most of that
+time is just waiting for things to download and install.
 
-**1. Open the Terminal app.** Press `Cmd + Space`, type `Terminal`, hit
-Enter. A plain window with text will open -- that's normal, that's the
-whole app.
+**On a Windows laptop?** This app needs macOS or Linux, so you'll first
+need to install WSL (Windows Subsystem for Linux, a feature built into
+Windows that lets you run a real Linux environment alongside Windows) --
+follow Microsoft's guide at
+[learn.microsoft.com/windows/wsl/install](https://learn.microsoft.com/en-us/windows/wsl/install),
+then come back here and follow the Linux steps below from inside the WSL
+terminal it gives you.
+
+**1. Open a terminal.**
+- **Mac:** Press `Cmd + Space`, type `Terminal`, hit Enter.
+- **Linux:** Use whatever your desktop provides (often `Ctrl + Alt + T`,
+  or find "Terminal" in your application menu).
+
+A plain window with text will open -- that's normal, that's the whole app.
 
 **2. Check that Python is installed.** Type this and press Enter:
 
@@ -26,12 +37,20 @@ python3 --version
 
 If you see something like `Python 3.12.11`, you're good, skip to step 3.
 If you instead see an error like "command not found," you need to install
-Python first -- go to [python.org/downloads](https://www.python.org/downloads/),
-download the installer, and run it. Then come back and try step 2 again.
+Python first:
+- **Mac:** go to [python.org/downloads](https://www.python.org/downloads/),
+  download the installer, and run it.
+- **Linux:** install it with your distro's package manager, e.g.
+  `sudo apt install python3 python3-venv python3-pip` (Debian/Ubuntu) or
+  `sudo dnf install python3 python3-pip` (Fedora).
+
+Then come back and try step 2 again.
 
 **3. Go to the project folder.** Type `cd ` (with a space after it, don't
-press Enter yet), then drag the `aems-gui` folder from Finder into the
-Terminal window -- it'll fill in the path for you. Now press Enter.
+press Enter yet), then drag the `aems-gui` folder from your file manager
+(Finder on Mac, or your Linux file manager) into the terminal window -- it'll
+fill in the path for you. Now press Enter. If dragging doesn't work in your
+setup, just type the full path by hand instead, e.g. `cd ~/Documents/aems-gui`.
 
 **4. Set up a private Python environment for this app.** This keeps
 everything the app needs separate from anything else on your computer, so
@@ -44,7 +63,7 @@ source .venv/bin/activate
 ```
 
 After the second line, you should see `(.venv)` appear at the start of your
-Terminal prompt -- that means it worked.
+terminal prompt -- that means it worked.
 
 **5. Install everything the app needs.** Type:
 
@@ -56,18 +75,18 @@ This will take a few minutes -- it's downloading and building several
 pieces of scientific software. Lots of text will scroll by; that's normal.
 Just wait for it to finish and give you your prompt back.
 
-If it fails partway through with an error mentioning "compiler" or
-"clang," run this one command and then try step 5 again:
-
-```
-xcode-select --install
-```
+If it fails partway through with an error mentioning a missing compiler:
+- **Mac:** run `xcode-select --install`, then try step 5 again.
+- **Linux:** install build tools with your package manager, e.g.
+  `sudo apt install build-essential` (Debian/Ubuntu) or
+  `sudo dnf groupinstall "Development Tools"` (Fedora), then try step 5
+  again.
 
 ## Running the app
 
 Every time you want to use the app:
 
-**1.** Open Terminal, `cd` into the `aems-gui` folder (same trick as step 3
+**1.** Open a terminal, `cd` into the `aems-gui` folder (same trick as step 3
 above), and run:
 
 ```
