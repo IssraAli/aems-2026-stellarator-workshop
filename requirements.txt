@@ -1,0 +1,13 @@
+# Install order matters: desc-opt pins jax/jaxlib slightly differently than
+# simsopt's own requirement, and installing it second lets pip settle on
+# versions that satisfy both (simsopt only requires jax>=0.2.5).
+git+https://github.com/IssraAli/simsopt.git@ia/SplineSurface-bishop
+shapely
+mpi4py
+
+desc-opt
+dash
+plotly
+
+numpy
+scipy
